@@ -2,37 +2,63 @@
 import {
     awards,
     caseStudies,
-    clients,
     education,
+    engagementModels,
     experience,
     packages,
     publications,
     services,
-    techStack,
 } from "../data/company";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const embeddedCaseStudies = caseStudies.filter((study) => study.embedded);
 ---
 
 <BaseLayout
     title="Work | G2Labs"
-    description="Selected service areas, client profile, and engineering engagement model for G2Labs."
+    description="Firmware for connected devices on Nordic nRF and ESP32: development, migration from the nRF5 SDK to the nRF Connect SDK, and CRA-ready device security."
 >
     <section class="page-intro panel">
         <p class="eyebrow">Work</p>
-        <h1>
-            Offers and case studies for teams shipping connected products under
-            real delivery pressure.
-        </h1>
+        <h1>Firmware for connected devices on Nordic nRF and ESP32.</h1>
         <p class="lead">
-            G2Labs is most useful when the hard part is not a single module, but
-            the boundary between the device, the software around it, and the
-            need to make it dependable enough to ship.
+            I build device firmware, move products off the legacy nRF5 SDK, and
+            make the firmware side ready for the EU Cyber Resilience Act. BLE,
+            Thread, BLE Mesh, or Wi-Fi on the radio side; Zephyr, the nRF
+            Connect SDK, or ESP32 underneath.
         </p>
         <div class="hero-actions">
             <a class="button button-primary" href="/contact">Discuss a project</a>
-            <a class="button button-secondary" href="#case-studies"
-                >Read case studies</a
+            <a class="button button-secondary" href="#packages"
+                >Fixed-scope packages</a
             >
+        </div>
+    </section>
+
+    <section id="services" class="panel panel-shell">
+        <div class="section-heading compact-heading">
+            <div>
+                <p class="eyebrow">Services</p>
+                <h2>Build, migrate, secure</h2>
+            </div>
+            <a href="/tech-stack">Full tech stack</a>
+        </div>
+        <div class="project-grid work-grid">
+        {
+            services.map((offering) => (
+                <article class="project-card tall-card">
+                    <p class="card-kicker">{offering.format}</p>
+                    <h3>{offering.title}</h3>
+                    <p>{offering.description}</p>
+                    <p class="service-outcome">{offering.outcome}</p>
+                    <ul class="service-deliverables">
+                        {offering.deliverables.map((item) => (
+                            <li>{item}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))
+        }
         </div>
     </section>
 
@@ -40,7 +66,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div class="section-heading compact-heading">
             <div>
                 <p class="eyebrow">Packages</p>
-                <h2>Two easy ways to start</h2>
+                <h2>Two fixed-scope ways to start</h2>
             </div>
         </div>
         <div class="project-grid work-grid package-grid">
@@ -71,105 +97,42 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
     </section>
 
-    <section>
-        <div class="project-grid work-grid">
-        {
-            services.map((offering) => (
-                <article class="project-card tall-card">
-                    <p class="card-kicker">{offering.format}</p>
-                    <h2>{offering.title}</h2>
-                    <p>{offering.description}</p>
-                    <p class="service-outcome">{offering.outcome}</p>
-                    <ul class="service-deliverables">
-                        {offering.deliverables.map((item) => (
-                            <li>{item}</li>
-                        ))}
-                    </ul>
-                </article>
-            ))
-        }
-        </div>
-    </section>
-
-    <section class="panel panel-shell market-fit-strip">
-        <div>
-            <p class="eyebrow">Engagement profile</p>
-            <h2>
-                Most useful where delivery risk lives between device logic,
-                connectivity, and the software stack around the product.
-            </h2>
-        </div>
-        <div class="fit-points">
-            <p>
-                Established companies: embedded execution, technical leadership
-                on implementation slices, and integration-heavy product work.
-            </p>
-            <p>
-                Startups and MVPs: early architecture and practical delivery
-                when a connected product cannot wait for separate specialist
-                tracks.
-            </p>
-        </div>
-    </section>
-
     <section class="panel panel-shell">
         <div class="section-heading compact-heading">
             <div>
-                <p class="eyebrow">Experience timeline</p>
-                <h2>
-                    A direct overview of the companies, periods, and delivery
-                    areas behind the work.
-                </h2>
+                <p class="eyebrow">How we work</p>
+                <h2>Three ways to contract the work</h2>
             </div>
         </div>
-        <div class="experience-list detailed-experience-list">
+        <div class="project-grid work-grid">
             {
-                experience.map((entry) => (
-                    <article class="experience-item detailed-experience-item">
-                        <div class="experience-period">{entry.period}</div>
-                        <div class="experience-content">
-                            <p class="card-kicker">{entry.company}</p>
-                            <h3>{entry.role}</h3>
-                            <p>{entry.summary}</p>
-                            <ul class="experience-highlights">
-                                {entry.highlights.map((item) => (
-                                    <li>{item}</li>
-                                ))}
-                            </ul>
-                        </div>
+                engagementModels.map((model) => (
+                    <article class="project-card">
+                        <h3>{model.title}</h3>
+                        <p>{model.description}</p>
                     </article>
                 ))
             }
         </div>
-    </section>
-
-    <section class="panel panel-shell section-closing-cta">
-        <div>
-            <p class="eyebrow">Start here</p>
-            <h2>
-                The best first message is a concrete bottleneck: what is stuck,
-                what hardware or stack is involved, and what has to ship next.
-            </h2>
-        </div>
-        <a class="button button-primary" href="/contact">Send a project brief</a>
+        <p class="form-note">
+            Remote from Poland, working with teams across Europe. I use an
+            agentic, AI-assisted workflow where it shortens the loop; every
+            change is still reviewed and owned by me.
+        </p>
     </section>
 
     <section id="case-studies" class="panel panel-shell">
         <div class="section-heading compact-heading">
             <div>
                 <p class="eyebrow">Case studies</p>
-                <h2>
-                    These are the kinds of situations where G2Labs is most
-                    useful: product boundaries, embedded delivery pressure, and
-                    software around the device that still has to make sense.
-                </h2>
+                <h2>Selected device work</h2>
             </div>
         </div>
         <div
             class="case-study-list case-study-row-list case-study-row-list-detailed"
         >
             {
-                caseStudies.map((study) => (
+                embeddedCaseStudies.map((study) => (
                     <article class="panel blog-list-item case-study-detail case-study-row-card case-study-row-card-detailed">
                         <p class="card-kicker case-study-row-label">
                             {study.client} / {study.period}
@@ -209,11 +172,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <section class="panel panel-shell">
         <div class="section-heading compact-heading">
             <div>
+                <p class="eyebrow">Experience timeline</p>
+                <h2>Since 2010 in embedded</h2>
+            </div>
+        </div>
+        <div class="experience-list detailed-experience-list">
+            {
+                experience.map((entry) => (
+                    <article class="experience-item detailed-experience-item">
+                        <div class="experience-period">{entry.period}</div>
+                        <div class="experience-content">
+                            <p class="card-kicker">{entry.company}</p>
+                            <h3>{entry.role}</h3>
+                            <p>{entry.summary}</p>
+                            <ul class="experience-highlights">
+                                {entry.highlights.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </article>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="panel panel-shell">
+        <div class="section-heading compact-heading">
+            <div>
                 <p class="eyebrow">Credentials</p>
-                <h2>
-                    Education, awards, and publications that support the
-                    engineering background behind the delivery work.
-                </h2>
+                <h2>Education and publications</h2>
             </div>
         </div>
         <div class="credentials-grid">
@@ -250,72 +238,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
     </section>
 
-    <section class="panel panel-shell">
-        <div class="section-heading compact-heading">
-            <div>
-                <p class="eyebrow">Tech stack used in delivery</p>
-                <h2>
-                    Tools and platforms used in actual product work, grouped by
-                    the kind of problem they helped solve.
-                </h2>
-            </div>
-            <a href="/tech-stack">Open the full stack page</a>
-        </div>
-        <div class="stack-grid">
-            {
-                techStack.map((group) => (
-                    <article class="project-card stack-card">
-                        <h3>{group.area}</h3>
-                        <p>{group.summary}</p>
-                        <div class="tag-row stack-tags">
-                            {group.items.map((item) => (
-                                <span>{item}</span>
-                            ))}
-                        </div>
-                        <ul class="stack-examples">
-                            {group.examples.map((example) => (
-                                <li>{example}</li>
-                            ))}
-                        </ul>
-                    </article>
-                ))
-            }
-        </div>
-    </section>
-
-    <section class="panel panel-shell">
-        <div class="section-heading compact-heading">
-            <div>
-                <p class="eyebrow">Client fit</p>
-                <h2>
-                    Mostly aimed at established product teams, with enough range
-                    to help a startup MVP when the scope is sharp and the
-                    bottleneck is real.
-                </h2>
-            </div>
-        </div>
-        <div class="tag-row client-row">
-            {clients.map((client) => <span>{client}</span>)}
-        </div>
-    </section>
-
-    <section class="split-section">
+    <section class="panel panel-shell section-closing-cta">
         <div>
-            <p class="eyebrow">Engagement model</p>
-            <h2>One builder, one technical thread, less translation loss.</h2>
+            <p class="eyebrow">Start here</p>
+            <h2>
+                Tell me the chip, the SDK, and what has to ship next. I reply
+                within two business days with a proposed scope.
+            </h2>
         </div>
-        <div class="panel panel-shell">
-            <p>
-                Discovery stays light, implementation is direct, and the work is
-                sliced around the biggest technical risk instead of presentation
-                overhead.
-            </p>
-            <p>
-                AI is used where it shortens loops without hiding decisions:
-                research support, scaffolding, documentation, and internal
-                tooling. The final engineering choices still stay explicit,
-                reviewable, and tied to the product context.
-            </p>
-        </div>
+        <a class="button button-primary" href="/contact">Send a project brief</a>
     </section>
 </BaseLayout>

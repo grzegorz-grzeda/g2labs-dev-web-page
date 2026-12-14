@@ -16,7 +16,7 @@ import ProductList from "../components/ProductList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const homeContactLinks = links.filter((link) =>
-    ["LinkedIn", "GitHub", "Facebook"].includes(link.label),
+    ["LinkedIn", "GitHub"].includes(link.label),
 );
 
 const blogPosts = (await getCollection("blog", ({ data }) => !data.draft))
@@ -28,7 +28,7 @@ const blogPosts = (await getCollection("blog", ({ data }) => !data.draft))
 
 // Client work only; the full list lives on /work.
 const homeCaseStudies = caseStudies
-    .filter((study) => study.client !== "G2Labs")
+    .filter((study) => study.embedded)
     .slice(0, 3);
 
 const yearsInEmbedded = new Date().getFullYear() - 2010;
@@ -37,19 +37,20 @@ const getPostHref = (id: string) => `/blog/${id.replace(/\.(md|mdx)$/, "")}/`;
 ---
 
 <BaseLayout
-    title="G2Labs | Embedded firmware for connected devices"
-    description="G2Labs is the independent embedded engineering practice of Grzegorz Grzęda: Nordic nRF54 and Zephyr firmware, Thread and BLE connectivity, secure device-to-cloud integration, and field updates."
+    title="G2Labs | Firmware for nRF and ESP32 devices: development, nRF5 SDK migration, CRA"
+    description="G2Labs is the independent embedded practice of Grzegorz Grzęda: firmware for connected devices on Nordic nRF and ESP32, migration from the nRF5 SDK to the nRF Connect SDK, and CRA-ready device security."
 >
     <section class="hero panel">
         <div>
             <p class="eyebrow">Embedded engineering · Poland · B2B</p>
-            <h1>Firmware for connected devices, from the radio to the server.</h1>
+            <h1>Firmware for connected devices on Nordic nRF and ESP32.</h1>
             <p class="lead">
-                I'm Grzegorz Grzęda. Since 2010 I have built embedded software
-                for products that ship: Nordic nRF54 and nRF52 with Zephyr,
-                Thread and BLE, secure device-to-cloud communication, and field
-                updates with MCUboot. G2Labs is my independent practice, working
-                remotely with teams across Europe.
+                I'm Grzegorz Grzęda, an embedded engineer since 2010. I build
+                device firmware with BLE, Thread, or Wi-Fi, move products off
+                the legacy nRF5 SDK onto the nRF Connect SDK and nRF54L, and
+                make the firmware side ready for the EU Cyber Resilience Act.
+                G2Labs is my independent practice, working remotely with teams
+                across Europe.
             </p>
             <div class="hero-actions">
                 <a class="button button-primary" href="#contact"
@@ -94,7 +95,7 @@ const getPostHref = (id: string) => `/blog/${id.replace(/\.(md|mdx)$/, "")}/`;
         <div class="section-heading compact-heading">
             <div>
                 <p class="eyebrow">Services</p>
-                <h2>How I can help</h2>
+                <h2>Build, migrate, secure</h2>
             </div>
             <a href="/work#packages">Packages and details</a>
         </div>

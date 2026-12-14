@@ -1,9 +1,9 @@
 export const company = {
     name: 'G2Labs',
-    tagline: 'Connected-product delivery for teams that cannot afford a split between firmware, integration, and product software.',
+    tagline: 'Firmware for connected devices on Nordic nRF and ESP32: new development, migration from the nRF5 SDK, and CRA-ready security.',
     location: 'Based in Poland, working with teams across Europe.',
     description:
-        'G2Labs is the independent engineering practice of Grzegorz Grzeda, helping teams ship connected products when firmware, device integration, and product software need to stay in one engineering thread.',
+        'G2Labs is the independent engineering practice of Grzegorz Grzeda: firmware for connected devices on Nordic nRF and ESP32, migration from the legacy nRF5 SDK to the nRF Connect SDK, and device security for the EU Cyber Resilience Act.',
     longBio:
         'Since 2010, Grzegorz has worked across embedded firmware, wireless systems, electronics, FPGA, GUI applications, backend integrations, and education-oriented open-source work. The core stack today is Nordic nRF54 and nRF52 with Zephyr RTOS: Thread and BLE networking, CoAP and DTLS, MCUboot-based updates, and device security, designed end to end from the radio to the service behind it. The wider range covers ESP32, STM32, AVR, BLE, MQTT, and the software around the device, built with an agentic, AI-assisted workflow that keeps every engineering decision reviewable.',
     contactIntro:
@@ -42,44 +42,46 @@ export const stackAreas = [
     'Other'
 ];
 
+// Three service areas the practice is positioned around. Shown on the home
+// page and /work, offered in the contact form, and exported to JSON-LD/llms.
 export const services = [
     {
-        title: 'Firmware delivery sprint',
-        format: 'Offer 01',
+        title: 'nRF and ESP32 firmware development',
+        format: 'Build',
         description:
-            'Fix, stabilize, or ship the firmware slice blocking the product: board bring-up, Zephyr and other RTOS work, BLE and Thread behavior, protocol code, MCUboot field updates, or code that has become hard to change safely.',
+            'New firmware or the next feature for a connected device: Nordic nRF52 and nRF54 on Zephyr and the nRF Connect SDK, or ESP32. BLE, Thread (OpenThread), BLE Mesh, or Wi-Fi on the radio side, secure CoAP or MQTT towards the backend, and MCUboot or FOTA updates in the field.',
         outcome:
-            'Best when a product team needs reliable device behavior now, not another broad assessment that leaves implementation untouched.',
+            'Best when you need device firmware that works and stays maintainable, delivered as a project or as fixed-price milestones.',
         deliverables: [
-            'Implementation in C or C++ across bare-metal and RTOS-based targets, with Nordic nRF54 / nRF52 and Zephyr as the current home ground',
-            'Debugging, integration, and focused handover notes for the owning team',
-            'A short plan around the riskiest technical decisions instead of broad discovery theater'
+            'Implementation in C and C++ on Zephyr, the nRF Connect SDK, or ESP32',
+            'Connectivity: BLE, Thread, BLE Mesh, Wi-Fi, with DTLS or TLS to your backend',
+            'Field updates with MCUboot or FOTA, and handover notes your team can keep building on'
         ]
     },
     {
-        title: 'Connected product integration',
-        format: 'Offer 02',
+        title: 'Migration from the nRF5 SDK and nRF52',
+        format: 'Migrate',
         description:
-            'Build the part where the device becomes a product: secure CoAP or MQTT flows, payloads and APIs, provisioning and update paths, backend touchpoints, and the tools operators actually use.',
+            'Move a product off the legacy nRF5 SDK, which Nordic keeps in maintenance mode, onto the nRF Connect SDK, and from nRF52 to nRF54L where it pays off. That means choosing between Zephyr and the Bare Metal option, porting the BLE application, and replacing the old bootloader and DFU path with MCUboot without stranding devices already in the field.',
         outcome:
-            'Best when firmware exists, but the product still breaks down once data leaves the device.',
+            'Best when the product works today, but new features, new silicon, or long-term security fixes need the newer SDK.',
         deliverables: [
-            'Device-to-backend or device-to-app interface definition grounded in real constraints, including transport security (DTLS / TLS) and key handling',
-            'Utility software, integration code, or supporting product tooling around the embedded core',
-            'Practical alignment on where responsibilities sit between firmware, backend, and UI layers'
+            'Experience on both sides: nRF5 SDK with the SoftDevice on nRF51 and nRF52, including BLE Mesh, and Zephyr with the nRF Connect SDK on nRF52 and nRF54',
+            'A migration plan ordered by risk: bootloader and DFU compatibility, BLE behavior, power budget, flash layout',
+            'Hands-on porting, or support for your own team while it ports'
         ]
     },
     {
-        title: 'MVP and delivery acceleration',
-        format: 'Offer 03',
+        title: 'CRA-ready device firmware',
+        format: 'Secure',
         description:
-            'Move an embedded or connected-product MVP from uncertain prototype work toward a buildable product path with hands-on implementation, sharp scope, and explicit technical decisions.',
+            'Under the EU Cyber Resilience Act, manufacturers must report actively exploited vulnerabilities from 11 September 2026, and the main product requirements apply from 11 December 2027. I take the firmware side: secure boot and signed images, a safe update path, key storage, debug-port protection, an SBOM from the build, and a way to ship security fixes to devices already in the field.',
         outcome:
-            'Best when a small team has to ship across hardware and software without waiting until later to discover the risky boundary.',
+            'Best alongside your compliance advisor: they own the conformity process, I make the device firmware able to meet it.',
         deliverables: [
-            'Architecture and implementation help on the slice that currently blocks progress',
-            'Agentic, AI-assisted implementation, documentation, and internal tooling where it genuinely shortens the loop, with human review kept in charge',
-            'A realistic path from prototype behavior to something a team can keep building on'
+            'A gap review of the firmware against the product security requirements of the CRA',
+            'Implementation of what is missing: MCUboot and image signing, rollback protection, encrypted transport, locked debug access',
+            'SBOM generation and a documented path for shipping security fixes'
         ]
     }
 ];
@@ -88,34 +90,53 @@ export const services = [
 // buy as a first step. Shown on /work and offered in the contact form.
 export const packages = [
     {
-        title: 'Nordic / Zephyr firmware audit',
-        format: 'Fixed scope · 2–3 weeks',
-        tagline: 'Find out what is wrong with your firmware before your customers do.',
+        title: 'nRF5 SDK migration assessment',
+        format: 'Fixed scope · 1–2 weeks',
+        tagline: 'Know the cost and the risks of leaving the nRF5 SDK before you commit a team to it.',
         description:
-            'A structured review of the code and configuration of an nRF52 or nRF54 device built on Zephyr or the nRF Connect SDK.',
+            'A review of your current nRF5 SDK or nRF52 firmware and a concrete path to the nRF Connect SDK and, if it fits, to nRF54L.',
         checks: [
-            'Security: key handling, DTLS / TLS, MCUboot setup, image signing, and rollback',
-            'Architecture and code quality: threads, memory, drivers, Devicetree and Kconfig',
-            'Field updates: the OTA path and the risk of bricking devices in the field'
+            'What the firmware uses today (SDK modules, SoftDevice features, custom drivers) and what replaces each part',
+            'Zephyr or the Bare Metal option: a recommendation for your product',
+            'Bootloader and DFU: how devices already in the field move to the new firmware'
         ],
         deliverable:
-            'A written report with findings ranked by severity and concrete recommendations, plus a one-hour walkthrough with your team.',
+            'A written migration plan with an effort estimate and a risk list, plus a one-hour walkthrough. If you go ahead, the migration itself can be quoted as a fixed-price project.',
         price: 'From €1,900 net'
     },
     {
-        title: 'Zephyr / nRF expert on retainer',
-        format: 'Monthly · 10 or 20 hours',
-        tagline: 'A senior embedded engineer on your team without a senior hire.',
+        title: 'CRA firmware gap review',
+        format: 'Fixed scope · 2–3 weeks',
+        tagline: 'Find out what your device firmware is missing before December 2027.',
         description:
-            'A fixed block of hours each month for a team that already has its own developers and needs a second pair of experienced eyes.',
+            'A structured review of a connected device on Nordic nRF (Zephyr or the nRF Connect SDK) or ESP32 against the product security requirements of the CRA.',
         checks: [
-            'Code review and architecture consultations',
-            'Hard problems: Thread, BLE, CoAP, bootloader, and low-power behavior',
-            'Helping developers who are new to Zephyr get productive faster'
+            'Secure boot, image signing, rollback protection, and key storage',
+            'The update path: can you ship a security fix to every device in the field, safely?',
+            'Attack surface: debug ports, default credentials, transport security (DTLS / TLS), SBOM'
         ],
         deliverable:
-            'Asynchronous contact over Slack or email and one call a week. Unused hours do not roll over.',
-        price: 'From €800 net / month'
+            'A written report with gaps ranked by severity and a fix plan, plus a one-hour walkthrough with your team. Engineering findings, not legal advice.',
+        price: 'From €1,900 net'
+    }
+];
+
+// How work is contracted after (or instead of) a package. Shown on /work.
+export const engagementModels = [
+    {
+        title: 'Fixed-price project',
+        description:
+            'A defined scope split into milestones, each with a fixed price and a working result you can test.'
+    },
+    {
+        title: 'Hours as needed',
+        description:
+            'Time and materials for work whose scope is still moving, with a short written update every week.'
+    },
+    {
+        title: 'Monthly expert block',
+        description:
+            '10 or 20 hours a month for code review, architecture, and the hard Zephyr, BLE, or Thread problems. From €800 net per month; unused hours do not roll over.'
     }
 ];
 
@@ -751,6 +772,7 @@ export const experience = [
 export const caseStudies = [
     {
         title: 'Secure low-power wireless device, from radio to service',
+        embedded: true,
         client: 'Sigma Software Group',
         period: '2023-present',
         context:
@@ -775,6 +797,7 @@ export const caseStudies = [
     },
     {
         title: 'Connected weighing product with ESP32, Wi-Fi, and FOTA',
+        embedded: true,
         client: 'Baracoda',
         period: '2022-2023',
         context:
@@ -799,6 +822,7 @@ export const caseStudies = [
     },
     {
         title: 'Consumer-facing client delivery for large LATAM media platforms',
+        embedded: false,
         client: 'SeaChange',
         period: '2020-2021',
         context:
@@ -823,6 +847,7 @@ export const caseStudies = [
     },
     {
         title: 'Python logging utility turned into a reusable public product',
+        embedded: false,
         client: 'G2Labs',
         period: '2026-present',
         context:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { company, links, packages, products, projects, services } from '../src/data/company';
+import { company, engagementModels, links, packages, products, projects, services } from '../src/data/company';
 
 describe('company data scaffold', () => {
     it('exposes the core brand details', () => {
@@ -21,6 +21,13 @@ describe('company data scaffold', () => {
             expect(pkg.checks.length).toBeGreaterThan(0);
             expect(pkg.price).toMatch(/^From /);
             expect(pkg.price).not.toMatch(/\/\s*h(our)?\b/i);
+        }
+    });
+
+    it('lists engagement models without an hourly rate', () => {
+        expect(engagementModels.length).toBeGreaterThan(0);
+        for (const model of engagementModels) {
+            expect(model.description).not.toMatch(/\/\s*h(our)?\b/i);
         }
     });
 

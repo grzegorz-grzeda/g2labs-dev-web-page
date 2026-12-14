@@ -12,6 +12,7 @@ import {
     experience,
     githubProfile,
     links,
+    engagementModels,
     packages,
     products,
     repos,
@@ -148,6 +149,10 @@ export const buildLlmsFullTxt = async () => {
             item.deliverable,
             ''
         ]),
+        '## How work is contracted',
+        '',
+        ...engagementModels.map((model) => `- ${model.title}: ${model.description}`),
+        '',
         '## Case studies',
         '',
         ...caseStudies.flatMap((study) => [
